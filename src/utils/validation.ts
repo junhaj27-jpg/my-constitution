@@ -1,0 +1,2 @@
+import {ranges} from '../data/healthStandards'; import type {BasicInfo} from '../types';
+export function validateBasic(i:BasicInfo){const e:Partial<Record<keyof BasicInfo,string>>={};(['height','weight','waist'] as const).forEach(k=>{if(!i[k])e[k]='필수 입력 항목입니다.'});(Object.keys(ranges) as (keyof typeof ranges)[]).forEach(k=>{if(i[k]){const n=+i[k],r=ranges[k];if(!Number.isFinite(n)||n<r[0]||n>r[1])e[k]=`${r[0]}~${r[1]} 범위로 입력해 주세요.`}});if(!i.ageGroup)e.ageGroup='연령대를 선택해 주세요.';return e}

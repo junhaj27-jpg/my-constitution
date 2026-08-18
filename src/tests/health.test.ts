@@ -1,0 +1,3 @@
+import {describe,expect,it} from 'vitest';import {calculateBMI,healthFlags} from '../utils/healthMetrics';import {validateBasic} from '../utils/validation';import type {BasicInfo} from '../types';
+const base:BasicInfo={ageGroup:'30대',sex:'none',height:'170',weight:'70',waist:'80',bodyFat:'',muscleMass:'',systolic:'',diastolic:'',glucose:'',wrist:''};
+describe('health',()=>{it('BMI를 계산한다',()=>expect(calculateBMI(170,70)).toBe(24.2));it('비정상 키와 체중을 차단한다',()=>{const e=validateBasic({...base,height:'100',weight:'300'});expect(e.height).toBeTruthy();expect(e.weight).toBeTruthy()});it('선택 건강정보 없이도 유효하다',()=>expect(validateBasic(base)).toEqual({}));it('높은 혈압과 혈당에는 상담을 안내한다',()=>expect(healthFlags({...base,systolic:'150',diastolic:'95',glucose:'130'})).toHaveLength(2))});
